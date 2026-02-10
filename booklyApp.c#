@@ -1,0 +1,43 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[,] seats = new int[4, 4] {
+        {1,1,1,1},
+        {1,1,1,1},
+        {1,1,1,1},
+        {1,1,1,1},
+        };
+        bool booked = false;
+        while (!booked)
+        {
+            Console.WriteLine("Enter row number(0-3)");
+            int row = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Enter column number(0-3)");
+            int col = int.Parse(Console.ReadLine());
+
+            if (row >= 0 && row <= 3 && col >= 0 && col <= 3)
+            {
+                if (seats[row, col] == 1)
+                {
+                    seats[row, col] = 0;
+                    Console.WriteLine("seat booked successfully!");
+                    booked = true;
+                }
+                else if (seats[row, col] != 1) {
+                    Console.WriteLine("Sorry, this seat is already booked. Please choose another one");
+                }
+                else
+                {
+                    Console.WriteLine("Invalid range! please enter numbers between 0 and 3");
+                }
+
+
+
+            }
+        }
+    }
+}
